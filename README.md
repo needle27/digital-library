@@ -1,6 +1,10 @@
-<<<<<<< HEAD
-# digital-library
+# Digital-Library
 Tugas WEB 2
+=======
+Nama: Samsudin
+NIM: 211011450312
+Web 2 (Tugas Semester Pendek)
+
 =======
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
@@ -11,56 +15,168 @@ Tugas WEB 2
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+Sistem Perpustakaan Digital
+Ini adalah Sistem Perpustakaan Digital yang dibangun menggunakan Laravel dan Filament. Sistem ini dirancang untuk mengelola perpustakaan, memungkinkan pengguna untuk meminjam buku, melacak buku yang terlambat, dan mengelola pengguna dengan berbagai status.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Fitur
+Manajemen Pengguna: Admin dapat mengelola pengguna (aktif, ditangguhkan).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Manajemen Buku: Admin dapat menambah, mengedit, dan mengelola buku, serta mengkategorikan buku.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Manajemen Peminjaman: Pengguna dapat meminjam buku, dan sistem melacak buku yang terlambat.
 
-## Learning Laravel
+Panel Admin: Panel admin menggunakan Filament, yang menyediakan antarmuka elegan untuk mengelola sistem.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Seeder: Menghasilkan data dummy untuk pengujian, termasuk peminjaman yang terlambat, pengguna yang ditangguhkan, dan buku.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Persyaratan
+Sebelum memulai, pastikan kamu memiliki PHP versi terbaru dan dependensi lainnya terinstal.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+PHP >= 8.0
+Composer
+Laravel 12
 
-## Laravel Sponsors
+Instalasi
+Ikuti langkah-langkah berikut untuk menyiapkan proyek ini di mesin lokal kamu.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. Clone Repository
+Clone repository ini ke mesin lokal kamu:
 
-### Premium Partners
+bash
+Copy
+Edit
+git clone https://github.com/needle27/digital-library.git
+cd digital-library
+2. Instal Dependensi
+Instal dependensi yang diperlukan untuk proyek ini:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+bash
+Copy
+Edit
+composer install
+npm install
+3. Siapkan File Environment
+Salin file .env.example dan buat file .env:
 
-## Contributing
+bash
+Copy
+Edit
+cp .env.example .env
+Kemudian, konfigurasi database dan pengaturan lainnya di file .env.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Nama Database: library_digital
 
-## Code of Conduct
+Jenis Koneksi Database: Gunakan MySQL atau SQLite untuk pengembangan lokal.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Generate Application Key
+Generate application key dengan menjalankan:
 
-## Security Vulnerabilities
+bash
+Copy
+Edit
+php artisan key:generate
+5. Jalankan Migrations
+Jalankan migrations untuk menyiapkan skema database:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+bash
+Copy
+Edit
+php artisan migrate
+6. Seed Database
+Hasilkan data dummy (buku, pengguna, peminjaman) menggunakan seeder:
 
-## License
+bash
+Copy
+Edit
+php artisan db:seed
+7. Kompilasi Aset (Jika Diperlukan)
+Jika kamu perlu mengompilasi CSS dan JS untuk frontend, jalankan:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
->>>>>>> 3c40f7b (UpMyProject)
+bash
+Copy
+Edit
+npm run dev
+8. Jalankan Aplikasi
+Jalankan server pengembangan lokal:
+
+bash
+Copy
+Edit
+php artisan serve
+Sekarang, buka aplikasi di browser pada http://127.0.0.1:8000.
+
+Dashboard
+Filament Dashboard mencakup beberapa widget interaktif:
+
+Widget Peminjaman Terlambat: Menampilkan tabel peminjaman yang terlambat.
+
+Widget Pengguna yang Ditangguhkan: Menampilkan daftar pengguna yang ditangguhkan.
+
+Widget Statistik Buku: Menampilkan statistik tentang jumlah buku yang tersedia, buku yang dipinjam, dan kategori buku.
+
+Manajemen Pengguna
+Admin dapat mengelola pengguna langsung melalui Filament Admin Panel. Pengguna dapat dihapus, diaktifkan, atau ditangguhkan.
+
+Peminjaman Buku
+Pengguna dapat meminjam buku dari perpustakaan. Sistem ini melacak tanggal peminjaman dan tanggal pengembalian. Buku yang terlambat akan ditampilkan di dashboard.
+
+Frontend
+Frontend dibangun menggunakan Blade, yang merupakan mesin templating dari Laravel. Blade digunakan untuk merender tampilan dan menampilkan data secara dinamis kepada pengguna.
+
+Panel Admin
+Panel Admin menggunakan Filament, yang merupakan antarmuka admin berbasis Laravel yang elegan. Panel admin memungkinkan admin untuk mengelola:
+
+Buku
+
+Pengguna
+
+Kategori
+
+Peminjaman
+
+Seeder
+Seeder digunakan untuk mengisi database dengan data dummy untuk keperluan pengujian. Seeder yang digunakan:
+
+BookSeeder: Mengisi tabel books dengan data buku contoh.
+
+CategorySeeder: Mengisi tabel categories dengan kategori buku.
+
+UserSeeder: Mengisi tabel users dengan data pengguna.
+
+BorrowSeeder: Mengisi tabel borrows dengan data peminjaman contoh.
+
+DatabaseSeeder: Menjalankan semua seeder yang ada.
+
+Struktur Direktori
+Berikut adalah struktur dasar proyek ini:
+
+bash
+Copy
+Edit
+/app
+  /Filament
+    /Widgets
+      - OverdueBorrowsWidget.php
+      - SuspendedUsersWidget.php
+  /Models
+    - User.php
+    - Book.php
+    - Borrow.php
+  /Database
+    /Seeders
+      - BorrowSeeder.php
+  /Filament/Pages
+    - Dashboard.php
+/resources
+  /views
+    /filament
+      /widgets
+        - overdue-borrows.blade.php
+        - suspended-users.blade.php
+  /css
+    - app.css
+Kontribusi
+Silakan fork repository ini, buat cabang (branch), dan kirimkan pull request. Pastikan untuk mengikuti standar kode yang ada dan menulis pesan commit yang jelas.
+
+Lisensi
+Proyek ini dilisensikan di bawah MIT License - lihat file LICENSE untuk detailnya.
